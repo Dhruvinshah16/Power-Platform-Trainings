@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model-Driven Apps – Training Schedule (Nov–Dec 2025)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1b27;
+      --card:#102636;
+      --muted:#8db3c7;
+      --text:#e9f1f6;
+      --accent:#34d399;
+      --accent-2:#60a5fa;
+      --ring: rgba(52, 211, 153, .35);
+      --border: #1e3a4e;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, sans-serif; color:var(--text); background:var(--bg);
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    .container{max-width:1300px; margin:auto; padding:20px}
+
+    .topbar{display:flex; justify-content:space-between; align-items:center; background:rgba(16,38,54,.8); border:1px solid var(--border); border-radius:16px; padding:10px 20px; margin-bottom:20px;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700;}
+    .contacts{font-weight:500; color:var(--muted)}
+
+    .schedule{display:flex; flex-wrap:wrap; gap:20px;}
+    .card{flex:1; min-width:350px; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between;}
+    @media(min-width:1200px){
+      .card{flex:1 0 calc(100% / 5 - 20px);} /* show all in one row on large */
+    }
+    @media(max-width:768px){
+      .schedule{flex-direction:column;}
+    }
+
+    .card h3{margin-top:0; font-size:1.1rem;}
+    .meta{font-size:0.9rem; color:var(--muted); margin-bottom:10px;}
+    ul{margin:0; padding-left:18px;}
+    ul li{margin-bottom:6px;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand"><span>🌐</span> <a href="https://powerplatformtrainings.com" target="_blank">PowerPlatformTrainings.com</a></div>
+      <div class="contacts">Contact us: <a href="tel:+917984675981">+91 7984675981</a></div>
+    </header>
+
+    <section class="schedule" id="schedule"></section>
+  </div>
+
+  <script>
+    const sessions = [
+      {title:'Introduction of Model Driven Apps', date:'Nov 4, 2025', time:'4:00–6:30 PM IST', topics:['Introduction of Course','Greeting and meet each other','Different Types of Power Apps','Get Started with Model Driven Apps','Use cases for Model‑Driven Apps']},
+      {title:'Data Model Design with Model Driven Apps', date:'Nov 6, 2025', time:'4:00–6:30 PM IST', topics:['Overview of Dataverse','Create Tables','Table types','Relationships & Keys','Table creation workflow']},
+      {title:'Data Experience + Real Project Definition', date:'Nov 8, 2025', time:'7:00–11:30 AM IST', topics:['Forms, Views, Charts, Dashboards overview','Define real project','Data model design','Licensing overview']},
+      {title:'Create First Model‑Driven App from Scratch', date:'Nov 11, 2025', time:'4:00–6:30 PM IST', topics:['Design studio tour','App components','UI implementation patterns']},
+      {title:'Customize Form with JavaScript – Part 1', date:'Nov 13, 2025', time:'4:00–6:30 PM IST', topics:['Integrating JavaScript','First script from scratch','Show/Hide elements','Validations']},
+      {title:'Customize Form with JavaScript – Part 2', date:'Nov 15, 2025', time:'7:00–9:30 PM IST', topics:['Form events','Data retrieval & business logic','Working with complex data types']},
+      {title:'Business Process Flow (BPF) – Part 1', date:'Nov 18, 2025', time:'4:00–6:30 PM IST', topics:['What is BPF?','Use cases','Create BPF from scratch']},
+      {title:'Business Process Flow (BPF) – Part 2', date:'Nov 20, 2025', time:'4:00–6:30 PM IST', topics:['Continue building BPF','Tips & best practices']},
+      {title:'Vibe Coding + Canvas/Custom Pages', date:'Nov 22, 2025', time:'7:00–11:00 PM IST', topics:['Intro to Vibe Coding','Create pages with prompts','Embed Canvas in MDA','Smooth transitions']},
+      {title:'Customize Command Bar Actions', date:'Nov 25, 2025', time:'4:00–6:30 PM IST', topics:['OOTB command bar overview','Customization with code & Power Fx']},
+      {title:'Introduction to Plugins (Pro Code)', date:'Nov 27, 2025', time:'4:30–6:30 PM IST', topics:['Plugin basics','Create first plugin']},
+      {title:'Workflows & Actions (Pro Code)', date:'Nov 29, 2025', time:'7:00–9:30 AM IST', topics:['Security for MDA','Workflows overview','Actions overview']},
+      {title:'Security for Model‑Driven Applications', date:'Nov 30, 2025', time:'7:00–9:30 AM IST', topics:['Security model','Roles & teams','Best practices']},
+      {title:'Solution Deployment & Wrap‑Up', date:'Dec 1, 2025', time:'4:00–6:30 PM IST', topics:['Solutioning & ALM','Packaging','Q&A and next steps']}
+    ];
+
+    const schedule = document.getElementById('schedule');
+    sessions.forEach((s, i)=>{
+      const card=document.createElement('div');
+      card.className='card';
+      card.innerHTML=`<h3>${i+1}. ${s.title}</h3><div class='meta'>${s.date} • ${s.time}</div><ul>${s.topics.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+      schedule.appendChild(card);
+    });
+  </script>
+</body>
+</html>
